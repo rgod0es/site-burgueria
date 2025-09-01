@@ -1,0 +1,129 @@
+/*Importando as fontes inter e calistoga do google fonts*/
+@import url("https://fonts.googleapis.com/css2?family=Calistoga&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
+
+/* 
+  Definições iniciais (Reset + Padrões Globais)
+
+  1. html { font-size: 62.5%; } 
+     - Ajusta o tamanho base da fonte para 62.5% do padrão do navegador.
+     - Isso facilita o cálculo de rem, pois 1rem passa a equivaler a 10px
+       (ex: 1.6rem = 16px, 2rem = 20px, etc.).
+
+  2. * { ... } 
+     - Reset básico para todos os elementos:
+         margin: 0;           → Remove margens padrão
+         padding: 0;          → Remove espaçamentos internos padrão
+         list-style: none;    → Remove bolinhas/números de listas
+         box-sizing: border-box; → Inclui padding/border no cálculo do tamanho do elemento
+*/
+
+html {
+  font-size: 62.5%;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  box-sizing: border-box;
+}
+
+/* Definindo variáveis globais */
+
+:root {
+  --primary-font: "inter", Arial, Helvetica, sans-serif;
+  --secondary-font: "calistoga", Arial, Helvetica, sans-serif;
+  --primary-font-size: 18px;
+  --primary-bk-color: #141414;
+  --primary-color: white;
+  --secondary-color: #fe6a0f;
+}
+
+body {
+  background-color: var(--primary-bk-color);
+  font-family: var(--primary-font);
+  color: var(--primary-color);
+}
+
+.container {
+  width: 100%;
+  margin: auto;
+  max-width: 1200px;
+  padding: 0 20px;
+}
+
+/*HEADER*/
+
+header .container {
+  display: flex;
+  align-items: center;
+  padding-top: 45px;
+  padding-bottom: 45px;
+  gap: 50px;
+}
+
+header nav {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+header nav .leftside {
+  display: flex;
+  flex: 1;
+}
+
+header nav li {
+  margin: 0 30px;
+}
+
+header nav li a {
+  color: var(--primary-color);
+  font-size: var(--primary-font-size);
+  text-decoration: none;
+}
+
+header nav li a:hover {
+  color: #999;
+}
+
+header nav .button {
+  display: block;
+  border: 1px solid var(--primary-color);
+  padding: 15px 30px;
+  border-radius: 5px;
+  color: var(--primary-color);
+  text-decoration: none;
+}
+
+header nav .button:hover {
+  color: #999;
+  border-color: #999;
+}
+header .menu {
+  display: none;
+  flex: 1;
+  justify-content: flex-end;
+}
+
+header .menu-icon {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+}
+header .menu-icon div {
+  height: 6px;
+  background-color: #fff;
+}
+
+@media (max-width: 820px) {
+  header nav {
+    display: none;
+  }
+  header .menu {
+    display: flex;
+  }
+}
